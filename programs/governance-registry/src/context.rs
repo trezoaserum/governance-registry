@@ -275,7 +275,7 @@ pub struct UpdateVoterWeightRecord<'info> {
 #[derive(Accounts)]
 pub struct UpdateMaxVoteWeight<'info> {
     pub registrar: AccountLoader<'info, Registrar>,
-    // TODO: SPL governance has not yet implemented this.
+    // TODO: TPL governance has not yet implemented this.
     pub max_vote_weight_record: UncheckedAccount<'info>,
 }
 

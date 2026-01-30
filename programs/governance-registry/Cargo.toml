@@ -15,6 +15,6 @@ cpi = ["no-entrypoint"]
 default = []
 
 [dependencies]
-anchor-lang = "0.18.0"
-anchor-spl = "0.18.0"
-spl-governance = { git = "https://github.com/solana-labs/solana-program-library", features = ["no-entrypoint"] }
+trezoaanchor-lang = "0.18.0"
+trezoaanchor-tpl = "0.18.0"
+tpl-governance = { git = "https://github.com/trezoa-team/trezoa-program-library", features = ["no-entrypoint"] }

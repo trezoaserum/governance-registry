@@ -16,14 +16,14 @@ declare_id!("Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS");
 
 /// # Introduction
 ///
-/// The governance registry is an "addin" to the SPL governance program that
+/// The governance registry is an "addin" to the TPL governance program that
 /// allows one to both vote with many different ypes of tokens for voting and to
 /// scale voting power as a linear function of time locked--subject to some
 /// maximum upper bound.
 ///
 /// The flow for voting with this program is as follows:
 ///
-/// - Create a SPL governance realm.
+/// - Create a TPL governance realm.
 /// - Create a governance registry account.
 /// - Add exchange rates for any tokens one wants to deposit. For example,
 ///   if one wants to vote with tokens A and B, where token B has twice the
@@ -33,17 +33,17 @@ declare_id!("Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS");
 /// - Deposit tokens into this program, with an optional lockup period.
 /// - Vote.
 ///
-/// Upon voting with SPL governance, a client is expected to call
+/// Upon voting with TPL governance, a client is expected to call
 /// `decay_voting_power` to get an up to date measurement of a given `Voter`'s
 /// voting power for the given slot. If this is not done, then the transaction
-/// will fail (since the SPL governance program will require the measurement
+/// will fail (since the TPL governance program will require the measurement
 /// to be active for the current slot).
 ///
-/// # Interacting with SPL Governance
+/// # Interacting with TPL Governance
 ///
-/// This program does not directly interact with SPL governance via CPI.
+/// This program does not directly interact with TPL governance via CPI.
 /// Instead, it simply writes a `VoterWeightRecord` account with a well defined
-/// format, which is then used by SPL governance as the voting power measurement
+/// format, which is then used by TPL governance as the voting power measurement
 /// for a given user.
 ///
 /// # Max Vote Weight
@@ -322,7 +322,7 @@ pub mod governance_registry {
 
     /// Calculates the lockup-scaled, time-decayed voting power for the given
     /// voter and writes it into a `VoteWeightRecord` account to be used by
-    /// the SPL governance program.
+    /// the TPL governance program.
     ///
     /// This "revise" instruction should be called in the same transaction,
     /// immediately before voting.
@@ -366,13 +366,13 @@ pub mod governance_registry {
                 });
             total?
         };
-        // TODO: SPL governance has not yet implemented this feature.
+        // TODO: TPL governance has not yet implemented this feature.
         //       When it has, probably need to write the result into an account,
         //       similar to VoterWeightRecord.
         Ok(())
     }
 
-    /// Closes the voter account, allowing one to retrieve rent exemption SOL.
+    /// Closes the voter account, allowing one to retrieve rent exemption TRZ.
     /// Only accounts with no remaining deposits can be closed.
     pub fn close_voter(ctx: Context<CloseVoter>) -> Result<()> {
         let voter = &ctx.accounts.voter.load()?;

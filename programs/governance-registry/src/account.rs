@@ -5,7 +5,7 @@ use anchor_spl::vote_weight_record;
 use std::convert::TryFrom;
 
 // Generate a VoteWeightRecord Anchor wrapper, owned by the current program.
-// VoteWeightRecords are unique in that they are defined by the SPL governance
+// VoteWeightRecords are unique in that they are defined by the TPL governance
 // program, but they are actaully owned by this program.
 vote_weight_record!(crate::ID);
 
@@ -113,7 +113,7 @@ impl DepositEntry {
     /// day lockup, which has 1/2555 the voting power of a 7 year lockup--
     /// assuming the amount locked up is equal.
     ///
-    /// To achieve this with the SPL governance program--which requires a "max
+    /// To achieve this with the TPL governance program--which requires a "max
     /// vote weight"--we attach what amounts to a scalar multiplier between 0
     /// and 1 to normalize voting power. This multiplier is a function of
     /// the lockup schedule. Here we will describe two, a one time

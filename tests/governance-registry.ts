@@ -1,25 +1,25 @@
 import * as assert from "assert";
-import * as anchor from "@project-serum/anchor";
-import { Program } from "@project-serum/anchor";
-import { createMintAndVault } from "@project-serum/common";
+import * as trezoaanchor from "@trezoa-serum/trezoaanchor";
+import { Program } from "@trezoa-serum/trezoaanchor";
+import { createMintAndVault } from "@trezoa-serum/common";
 import BN from "bn.js";
 import {
   PublicKey,
   Keypair,
   SystemProgram,
   SYSVAR_RENT_PUBKEY,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import {
   Token,
   TOKEN_PROGRAM_ID,
   ASSOCIATED_TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
+} from "@trezoa/tpl-token";
 import { GovernanceRegistry } from "../target/types/governance_registry";
 
 describe("voting-rights", () => {
-  anchor.setProvider(anchor.Provider.env());
+  trezoaanchor.setProvider(trezoaanchor.Provider.env());
 
-  const program = anchor.workspace
+  const program = trezoaanchor.workspace
     .GovernanceRegistry as Program<GovernanceRegistry>;
 
   // Initialized variables shared across tests.
@@ -95,7 +95,7 @@ describe("voting-rights", () => {
     const [_voterWeightRecord, _voterWeightRecordBump] =
       await PublicKey.findProgramAddress(
         [
-          anchor.utils.bytes.utf8.encode("voter-weight-record"),
+          trezoaanchor.utils.bytes.utf8.encode("voter-weight-record"),
           _registrar.toBuffer(),
           program.provider.wallet.publicKey.toBuffer(),
         ],
